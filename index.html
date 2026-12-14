@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوة زفاف خالد وشهد</title>
+<meta name="description" content="يسعدنا دعوتكم لحفل زفاف خالد وشهد · الجمعة 1.1.2027 · جي دبليو ماريوت ماركيز الدوحة">
+<meta property="og:title" content="دعوة زفاف خالد وشهد">
+<meta property="og:description" content="الجمعة 1.1.2027 · جي دبليو ماريوت ماركيز سيتي سنتر الدوحة">
+<meta property="og:image" content="https://kingnoofu.github.io/shahadkhalidwedding/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a2b4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="cover.jpg">
+<link rel="preload" as="image" href="env.webp">
+<link rel="preload" as="image" href="seal.webp">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1a2b4a;color:#fff;font-family:'Amiri',serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-40px;background:url(cover.jpg) center/cover;filter:blur(28px) brightness(.55);z-index:-1}
+body.lock{overflow:hidden;height:100vh}
+img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+
+/* ===== الغلاف ===== */
+#cover{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#141f3a;cursor:pointer;transition:opacity 1s ease .2s}
+#cover.gone{opacity:0;pointer-events:none}
+#stage{position:relative;flex:none;container-type:inline-size}
+#stage>img.bg{width:100%;height:100%;object-fit:cover}
+.env,.seal{position:absolute;will-change:transform,opacity}
+.env{left:14.495cqw;top:70.864cqw;width:73.499cqw;animation:bob 4s ease-in-out infinite}
+.seal{left:44.29cqw;top:95.974cqw;width:14.568cqw;filter:drop-shadow(0 0 0 rgba(255,215,140,0));animation:bob 4s ease-in-out infinite, glow 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -.9cqw}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,215,140,0))}50%{filter:drop-shadow(0 0 2.2cqw rgba(255,215,140,.75))}}
+#cover.open .seal{animation:bob 4s ease-in-out infinite;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .25s ease .3s,filter .3s;transform:scale(1.3);filter:drop-shadow(0 0 3cqw rgba(255,220,150,1));opacity:0}
+#cover.open .env{transition:transform 1.1s cubic-bezier(.55,0,.35,1) .55s,opacity .8s ease .8s;transform:translateY(38cqw) scale(.86);opacity:0}
+.petal{position:absolute;top:-6%;width:2.2cqw;height:1.6cqw;background:radial-gradient(circle at 30% 30%,#ffd6e6,#e9a3c0 70%);border-radius:70% 0 70% 0;opacity:.85;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-18cqw,190cqw) rotate(540deg)}}
+
+/* ===== الصفحة ===== */
+#site{width:min(100vw,720px);margin:0 auto;box-shadow:0 0 60px rgba(0,0,0,.5)}
+#site.pre{visibility:hidden;height:100vh;overflow:hidden}
+.pg{position:relative;container-type:inline-size;overflow:hidden}
+.ov{position:absolute}
+
+/* العداد مكان عداد كانفا */
+.count{left:8.27cqw;top:127.08cqw;width:86.9cqw;height:21.74cqw;display:flex;align-items:center;justify-content:center;gap:1.6cqw;direction:ltr;font-family:'Jost',sans-serif;color:#fff}
+.count .u{display:flex;flex-direction:column;align-items:center;min-width:14cqw}
+.count b{font-weight:300;font-size:9.2cqw;line-height:1;letter-spacing:.3cqw}
+.count small{font-weight:400;font-size:1.75cqw;letter-spacing:.45cqw;margin-top:1.4cqw;opacity:.9}
+.count i{font-style:normal;font-weight:200;font-size:7cqw;line-height:1;margin-top:-4.4cqw;opacity:.85}
+
+/* زر الموسيقى فوق المروحة */
+.play{left:23.5cqw;top:44cqw;width:29cqw;height:29cqw;border-radius:50%;cursor:pointer}
+.play::after{content:"";position:absolute;inset:-2cqw;border-radius:50%;border:.35cqw solid rgba(255,255,255,.6);opacity:0;animation:ring 2.2s ease-out infinite}
+body.playing .play::after{animation:none}
+@keyframes ring{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+.cdbox{left:19.1801cqw;top:39.8243cqw;width:37.5549cqw;height:37.5549cqw;display:none;pointer-events:none}
+.cdbox img{position:absolute;inset:0;width:100%;height:100%}
+.cdbox .spin{animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+body.playing .cdbox{display:block}
+.arrow{left:86.5cqw;top:155.5cqw;width:8cqw;height:12cqw;animation:nudge 1.8s ease-in-out infinite;pointer-events:none}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(1.6cqw)}}
+
+/* بطاقة الضيف */
+.guest{container-type:inline-size;position:relative;padding:22cqw 7cqw 14cqw;text-align:center;background:#1a2b49 url(c.jpg) center top/100% auto no-repeat;min-height:66.1cqw}
+.guest.empty>*{display:none}
+.guest h2{font:700 11cqw/1.1 "Aref Ruqaa",serif;color:#f5f0e7}
+.guest .who{margin-top:2.5cqw;font:700 7.2cqw/1.4 "Amiri",serif;color:#fff}
+.guest .cnt{margin-top:1cqw;font:400 5cqw/1.4 "Amiri",serif;color:#f6c9d9}
+.tickets{display:grid;justify-items:center;margin-top:7cqw}
+.tk{width:76cqw;background:linear-gradient(#f7f2e9,#ebe2d3);color:#202e76;border-radius:4cqw;padding:7cqw 6cqw;position:relative;box-shadow:0 2cqw 6cqw rgba(0,0,0,.35)}
+.tk::before,.tk::after{content:"";position:absolute;top:50%;width:7cqw;height:7cqw;border-radius:50%;background:#1a2b49;transform:translateY(-50%)}
+.tk::before{left:-3.5cqw}.tk::after{right:-3.5cqw}
+.qr{position:relative;width:52cqw;height:52cqw;margin:0 auto;padding:5cqw;border:.8cqw solid #202e76;border-radius:3cqw}
+.qr .c,.qr .c svg{width:100%;height:100%;display:block}
+.qr .c svg rect[fill=white],.qr .c svg rect[fill='#ffffff']{fill:transparent}
+.qr .c svg path,.qr .c svg rect[fill=black]{fill:#1b2a63}
+.qr b{position:absolute;font:600 2.8cqw/1 'Jost',sans-serif;letter-spacing:1cqw;background:#f2ece1;color:#202e76;padding:0 1.4cqw;white-space:nowrap}
+.qr .t{top:-1.5cqw;left:50%;transform:translateX(-50%)}
+.qr .bm{bottom:-1.5cqw;left:50%;transform:translateX(-50%) rotate(180deg)}
+.qr .l{left:0;top:50%;transform:translate(-50%,-50%) rotate(-90deg)}
+.qr .r{right:0;top:50%;transform:translate(50%,-50%) rotate(90deg)}
+.guest .note{margin-top:7cqw;font:400 4.2cqw/1.5 "Amiri",serif;color:#f6c9d9}
+.rsvp{margin-top:7cqw;display:none}
+.rsvp.on{display:block}
+.rsvp h3{font-size:5.6cqw;margin-bottom:3cqw}
+.btn{display:block;width:70cqw;margin:2.6cqw auto 0;padding:3.2cqw;border-radius:10cqw;font:700 4.6cqw 'Amiri',serif;text-decoration:none;border:none;cursor:pointer}
+.btn.yes{background:#f5f0e7;color:#202e76}
+.btn.no{background:transparent;color:#fff;border:.35cqw solid rgba(255,255,255,.7)}
+.map{left:0;top:0;width:100%;height:100%;cursor:pointer}
+.map-hint{left:0;width:100%;top:74cqw;text-align:center;font-size:3.6cqw;opacity:0;pointer-events:none}
+
+/* زر الصوت */
+#snd{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(20,31,58,.6);backdrop-filter:blur(6px);color:#fff;display:none;align-items:center;justify-content:center;cursor:pointer}
+#snd.on{display:flex}
+#snd svg{width:22px;height:22px}
+#snd .off{display:none}
+#snd.muted .on1{display:none}#snd.muted .off{display:block}
+
+/* صانع الروابط */
+#maker{display:none;max-width:560px;margin:30px auto;padding:24px;background:#f5f0e7;color:#202e76;border-radius:16px;font-size:18px}
+#maker h2{text-align:center;margin-bottom:14px}
+#maker label{display:block;margin:12px 0 4px}
+#maker input,#maker select{width:100%;padding:10px;font:18px 'Amiri',serif;border:1px solid #c9bfae;border-radius:8px}
+#maker .btn{width:100%;font-size:18px;padding:12px;margin-top:14px}
+#maker .btn.yes{background:#202e76;color:#fff}
+#maker .btn.no{color:#202e76;border-color:#202e76}
+#mOut{direction:ltr;word-break:break-all;background:#fff;padding:10px;border-radius:8px;margin-top:12px;min-height:44px;font:14px monospace}
+#mList{width:100%;margin-top:14px;border-collapse:collapse}
+#mList td{border-bottom:1px solid #ddd2c0;padding:6px}
+</style>
+</head>
+<body class="lock">
+
+<div id="cover" aria-label="اضغط لفتح الظرف">
+  <div id="stage">
+    <img class="bg" src="cover.jpg" alt="خالد وشهد">
+    <img class="env" src="env.webp" alt="">
+    <img class="seal" src="seal.webp" alt="">
+  </div>
+</div>
+
+<main id="site" class="pre">
+  <div class="pg" id="pgA">
+    <img src="a1.jpg" alt="دعوة شخصية">
+    <img src="a2.jpg" alt="" loading="eager">
+    <img src="a3.jpg" alt="تتشرف السيدة عبير حسن عبدالله الرميحي والسيدة شهلا يوسف عيسى كنعاني بدعوتكن لحضور حفل زفاف نجليهما خالد وشهد" loading="eager">
+    <img src="a4.jpg" alt="الجمعة 1.1.2027 جي دبليو ماريوت ماركيز سيتي سنتر الدوحة" loading="eager">
+    <img src="a5.jpg" alt="موعد الحضور 8:00 مساءً، دخول الرجال 10:00، الزفة 10:30، العشاء 11:00" loading="eager">
+    <div class="ov cdbox"><img class="spin" src="cd.webp" alt=""><img src="cdocc.webp" alt=""></div>
+    <div class="ov play" id="play" role="button" aria-label="تشغيل الموسيقى"></div>
+    <div class="ov count" id="count">
+      <div class="u"><b id="d">00</b><small>DAYS</small></div><i>:</i>
+      <div class="u"><b id="h">00</b><small>HOURS</small></div><i>:</i>
+      <div class="u"><b id="m">00</b><small>MINUTES</small></div><i>:</i>
+      <div class="u"><b id="s">00</b><small>SECONDS</small></div>
+    </div>
+  </div>
+
+
+  <div class="pg" id="pgB">
+    <img src="b.jpg" alt="اضغط لفتح الموقع" loading="lazy">
+    <a class="ov map" id="map" target="_blank" rel="noopener" aria-label="فتح موقع الحفل في الخرائط"></a>
+  </div>
+  <section class="guest" id="guest">
+    <h2>بطاقة الدخول</h2>
+    <p class="who" id="who"></p>
+    <p class="cnt" id="cnt"></p>
+    <div class="tickets" id="tickets"></div>
+    <p class="note">نرجو إبراز البطاقة عند الدخول</p>
+    <div class="rsvp" id="rsvp">
+      <h3>تأكيد الحضور</h3>
+      <a class="btn yes" id="yes" href="#">أؤكد الحضور</a>
+      <a class="btn no" id="no" href="#">أعتذر عن الحضور</a>
+    </div>
+  </section>
+</main>
+
+<button id="snd" aria-label="الصوت">
+  <svg class="on1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+
+<div id="maker">
+  <h2>صانع روابط الدعوات</h2>
+  <label>اسم الضيف (الاسم فقط، مثل: نوف الجاسم)</label>
+  <input id="mName">
+  <label>اللقب</label>
+  <select id="mTitle"><option value="1">الفاضلة / ... المحترمة</option><option value="2">الفاضل / ... المحترم</option><option value="0">بدون لقب</option></select>
+  <label>عدد المرافقين</label>
+  <input id="mCount" type="number" min="1" max="20" value="1">
+  <button class="btn yes" id="mGo">اصنع الرابط</button>
+  <div id="mOut"></div>
+  <button class="btn no" id="mCopy">نسخ الرابط</button>
+  <table id="mList"></table>
+</div>
+
+<script src="qrcode.js"></script>
+<script>
+/* ===== عدّل هنا ===== */
+const HOST_WHATSAPP = '';   // رقم واتساب استقبال التأكيدات بدون + (مثل 97455555555). إذا فاضي تختفي أزرار التأكيد
+const WEDDING = new Date('2027-01-01T20:00:00+03:00');
+const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=JW+Marriott+Marquis+City+Center+Doha+Hotel';
+
+function toHex(s){return [...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function fromHex(h){try{return new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))))}catch(e){return ''}}
+function readGuest(){const m=((location.hash||'')+'&'+(location.search||'')).match(/g-([0-9a-f]+)-(\d+)(?:-([0-2]))?/i);return m?{name:fromHex(m[1]),count:Math.max(1,Math.min(20,+m[2])),t:+(m[3]||0)}:null}
+function shown(g){return g.t==1?'الفاضلة / '+g.name+' المحترمة':g.t==2?'الفاضل / '+g.name+' المحترم':g.name}
+
+/* ===== حجم الغلاف ===== */
+const R=1366/2396, stage=document.getElementById('stage');
+function fit(){const W=innerWidth,H=innerHeight;let w;
+  if(W/H<0.72){w=Math.max(W,H*R)}else{w=Math.min(W,H*R)}
+  stage.style.width=w+'px';stage.style.height=(w/R)+'px'}
+addEventListener('resize',fit);fit();
+for(let i=0;i<14;i++){const p=document.createElement('span');p.className='petal';
+  p.style.left=(10+Math.random()*95)+'%';p.style.animationDuration=(9+Math.random()*9)+'s';p.style.animationDelay=(-Math.random()*16)+'s';
+  const k=.6+Math.random()*.8;p.style.transform='scale('+k+')';stage.appendChild(p)}
+
+/* ===== الموسيقى ===== */
+const music=document.getElementById('music'),snd=document.getElementById('snd');
+function setPlaying(on){document.body.classList.toggle('playing',on);snd.classList.toggle('muted',!on);if(on)snd.classList.add('on')}
+function playMusic(){music.volume=.85;const p=music.play();if(p&&p.then)p.then(()=>setPlaying(true)).catch(()=>setPlaying(false));else setPlaying(true)}
+function toggleMusic(){if(music.paused)playMusic();else{music.pause();setPlaying(false)}}
+snd.onclick=toggleMusic;document.getElementById('play').onclick=toggleMusic;
+
+/* ===== فتح الظرف ===== */
+const cover=document.getElementById('cover'),site=document.getElementById('site');
+cover.addEventListener('click',()=>{
+  if(cover.classList.contains('open'))return;
+  cover.classList.add('open');
+  setTimeout(()=>{site.classList.remove('pre');document.body.classList.remove('lock');scrollTo(0,0);cover.classList.add('gone')},1500);
+  setTimeout(()=>cover.remove(),2900);
+});
+
+/* ===== العداد ===== */
+const $=id=>document.getElementById(id),f=x=>String(x).padStart(2,'0');
+function tick(){const t=Math.max(0,WEDDING-new Date());
+  $('d').textContent=f(Math.floor(t/864e5));$('h').textContent=f(Math.floor(t/36e5)%24);$('m').textContent=f(Math.floor(t/6e4)%60);$('s').textContent=f(Math.floor(t/1e3)%60)}
+setInterval(tick,1000);tick();
+
+/* ===== الضيف و بطاقة الدخول ===== */
+function render(){
+  const g=readGuest();
+  $('map').href=MAP_URL;
+  if(!g){$('guest').classList.add('empty');return}
+  document.title='دعوة زفاف خالد وشهد — '+g.name;
+  $('who').textContent=shown(g);
+  $('cnt').textContent='عدد الدعوات: '+g.count;
+  const tk=document.createElement('div');tk.className='tk';
+  tk.innerHTML='<div class="qr"><b class="t">SCAN ME</b><b class="r">SCAN ME</b><b class="bm">SCAN ME</b><b class="l">SCAN ME</b><div class="c"></div></div>';
+  const hex=toHex(g.name),payload='KSW1:'+hex.slice(0,12)+':'+g.count+':'+hex;
+  try{qrcode.stringToBytes=s=>Array.from(new TextEncoder().encode(s));const q=qrcode(0,'M');q.addData(payload,'Byte');q.make();tk.querySelector('.c').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){console.log(e)}
+  $('tickets').appendChild(tk);
+  if(HOST_WHATSAPP){
+    const msg=a=>encodeURIComponent((a?'أؤكد حضوري لحفل زفاف خالد وشهد':'أعتذر عن حضور حفل زفاف خالد وشهد')+'\nالاسم: '+g.name+(a?'\nالعدد: '+g.count:''));
+    $('yes').href='https://wa.me/'+HOST_WHATSAPP+'?text='+msg(true);$('no').href='https://wa.me/'+HOST_WHATSAPP+'?text='+msg(false);$('rsvp').classList.add('on');
+  }
+}
+
+/* ===== صانع الروابط ===== */
+function maker(){
+  site.style.display='none';cover.style.display='none';document.body.classList.remove('lock');$('maker').style.display='block';
+  let list=[];try{list=JSON.parse(localStorage.getItem('guests')||'[]')}catch(e){}
+  const base=()=>location.href.split('#')[0];
+  const draw=()=>{mList.innerHTML=list.map(x=>'<tr><td>'+x.n+'</td><td>'+x.c+'</td><td><a href="'+x.u+'" target="_blank">فتح</a></td></tr>').join('')};draw();
+  mGo.onclick=()=>{const n=mName.value.trim(),c=+mCount.value||1;if(!n)return;const t=mTitle.value,u=base()+'#g-'+toHex(n)+'-'+c+'-'+t;mOut.textContent=u;list.unshift({n,c,u});try{localStorage.setItem('guests',JSON.stringify(list))}catch(e){}draw()};
+  mCopy.onclick=async e=>{try{await navigator.clipboard.writeText(mOut.textContent);e.target.textContent='تم النسخ ✔'}catch(_){e.target.textContent='انسخه يدوياً من فوق'}};
+}
+if(location.hash==='#maker')maker();else render();
+addEventListener('hashchange',()=>location.reload());
+</script>
+</body>
+</html>
