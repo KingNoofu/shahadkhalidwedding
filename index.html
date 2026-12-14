@@ -173,8 +173,8 @@ body.playing .cdbox{display:block}
   <label>اسم الضيف (الاسم فقط، مثل: نوف الجاسم)</label>
   <input id="mName">
   <label>اللقب</label>
-  <select id="mTitle"><option value="1">الفاضلة / ... المحترمة</option><option value="2">الفاضل / ... المحترم</option><option value="0">بدون لقب</option></select>
-  <label>عدد المرافقين</label>
+  <select id="mTitle"><option value="1">بنت: الفاضلة/ ...</option><option value="2">ريال: حرم السيد/ ...</option><option value="0">بدون لقب (الاسم مكتوب كامل)</option></select>
+  <label>عدد الدعوات</label>
   <input id="mCount" type="number" min="1" max="20" value="1">
   <button class="btn yes" id="mGo">اصنع الرابط</button>
   <div id="mOut"></div>
@@ -192,7 +192,7 @@ const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=JW+Marriott+Mar
 function toHex(s){return [...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join('')}
 function fromHex(h){try{return new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))))}catch(e){return ''}}
 function readGuest(){const m=((location.hash||'')+'&'+(location.search||'')).match(/g-([0-9a-f]+)-(\d+)(?:-([0-2]))?/i);return m?{name:fromHex(m[1]),count:Math.max(1,Math.min(20,+m[2])),t:+(m[3]||0)}:null}
-function shown(g){return g.t==1?'الفاضلة / '+g.name+' المحترمة':g.t==2?'الفاضل / '+g.name+' المحترم':g.name}
+function shown(g){return g.t==1?'الفاضلة/ '+g.name:g.t==2?'حرم السيد/ '+g.name:g.name}
 
 /* ===== حجم الغلاف ===== */
 const R=1366/2396, stage=document.getElementById('stage');
