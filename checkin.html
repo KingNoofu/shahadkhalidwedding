@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16234a">
+<title>تسجيل الحضور — زفاف خالد وشهد</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#1f2f5c;--deep:#16234a;--cream:#f5f0e7;--gold:#f2c6d6;--ok:#2e7d32;--okbg:#e8f5e9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--cream);font:17px/1.5 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:12px 16px 40px}
+[hidden]{display:none!important}
+h1{font-size:24px;font-weight:700;margin:0;line-height:1.2}
+button{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;min-height:48px;padding:8px 16px;border-radius:12px;border:0;background:var(--cream);color:var(--red);cursor:pointer}
+button.ghost{background:transparent;color:var(--cream);border:1px solid var(--gold)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lang{position:fixed;top:10px;right:10px;z-index:5;min-height:40px;padding:6px 14px;font-size:15px;background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:44px}
+.sync{font-size:13px;color:var(--gold);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sync i{width:9px;height:9px;border-radius:50%;background:#9e9e9e;display:inline-block}
+.sync.on i{background:#66bb6a}.sync.off i{background:#ffa726}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{flex:1}
+.cam{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:1}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam::after{content:"";position:absolute;inset:16%;border:3px solid var(--gold);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.hint{text-align:center;color:var(--gold);margin:10px 0 0;font-size:15px}
+.card{background:#fff;color:#1b2440;border-radius:18px;padding:18px 16px 16px;margin-top:12px}
+.card .nm{font-size:24px;font-weight:700;text-align:center;line-height:1.3}
+.card.cxl{border:3px solid #c0392b}.state.cx{background:#c0392b;color:#fff;text-align:center;font-weight:700;font-size:20px;border-radius:12px;padding:10px;margin-top:10px}
+.card .inv{text-align:center;font-size:17px;color:#46506e;margin-top:2px}
+.state{margin:12px 0 0;border-radius:12px;padding:10px;text-align:center;font-weight:700;background:#f3ece4;color:#46506e}
+.state.part{background:var(--okbg);color:var(--ok)}
+.state.all{background:var(--ok);color:#fff}
+.tip{text-align:center;font-size:14px;color:#6b7391;margin:10px 0 0}
+.seats{display:grid;gap:8px;margin-top:10px}
+.seat{display:flex;align-items:center;gap:14px;min-height:64px;border-radius:14px;padding:8px 16px;font-size:21px;font-weight:600;border:2px solid #e0d6cc;background:#fff;color:#1b2440;width:100%;text-align:start;transition:background .15s,border-color .15s}
+.seat .box{flex:none;width:32px;height:32px;border-radius:6px;border:2px solid #9e8f8c;background:#fff;display:grid;place-items:center}
+.seat .lbl{flex:1}
+.seat small{font-size:15px;font-weight:600;color:var(--ok)}
+.seat.done{background:var(--okbg);border-color:var(--ok)}
+.seat.done .box{background:var(--ok);border-color:var(--ok)}
+.seat.done .box::after{content:"";width:9px;height:17px;border:solid #fff;border-width:0 4px 4px 0;transform:translateY(-2px) rotate(45deg)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.acts .fin{margin:0}
+.allb{background:var(--okbg);color:var(--ok);border:1px solid var(--ok);font-size:18px}
+.seat:active{transform:scale(.98)}
+.fin{margin-top:14px;width:100%;background:var(--red);color:#fff;font-size:19px}
+.acts:has(> :only-child){grid-template-columns:1fr}
+.toast{margin-top:10px;text-align:center;font-weight:600;color:var(--ok);min-height:24px}
+.msg{margin-top:10px;border-radius:12px;padding:10px;text-align:center;font-weight:700;color:#fff;background:#16234a}
+.big{background:#fff;color:var(--ok);border-radius:16px;padding:14px;text-align:center;margin-bottom:10px}
+.big b{display:block;font-size:52px;line-height:1.05}
+.big span{font-size:16px;color:#1b2440}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.sum div{background:var(--deep);border-radius:12px;padding:10px 6px;text-align:center}
+.sum b{display:block;font-size:26px;line-height:1.15}
+.sum span{font-size:13px;color:var(--gold)}
+input{width:100%;font-family:inherit;font-size:17px;padding:10px 12px;border-radius:10px;border:1px solid #3a4f8c;background:var(--deep);color:var(--cream);margin-bottom:10px}
+.filters{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.filters button{min-height:38px;padding:4px 12px;font-size:15px}
+ul{list-style:none;padding:0;margin:0}
+li{background:var(--deep);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;border-inline-start:6px solid #5b6aa0}
+li.full{border-inline-start-color:#66bb6a}li.part{border-inline-start-color:#ffa726}
+li b{font-size:17px;font-weight:600}
+li .c{font-size:19px;font-weight:700;text-align:center;direction:ltr}
+li small{color:var(--gold);grid-column:1/-1;font-size:14px}
+</style>
+</head>
+<body>
+<button class="lang" id="lang" aria-label="Language">English</button>
+
+
+<main id="app">
+  <div class="top"><h1 data-t="title"></h1><div class="sync" id="sync"><i></i><span></span></div></div>
+  <div class="tabs"><button id="tScan" data-t="scanTab"></button><button id="tLog" class="ghost" data-t="logTab"></button></div>
+
+  <section id="vScan">
+    <div class="cam" id="cam"><video id="vid" playsinline muted></video></div>
+    <p class="hint" id="camHint"></p>
+    <button id="camStart" class="ghost" style="width:100%;margin-top:10px" hidden data-t="camStart"></button>
+    <div id="result"></div>
+  </section>
+
+  <section id="vLog" hidden>
+    <div class="big"><b id="sA">0</b><span data-t="totalIn"></span></div>
+    <div class="sum"><div><b id="sI">0</b><span data-t="totalInv"></span></div><div><b id="sG">0</b><span data-t="invArrived"></span></div><div><b id="sR">0</b><span data-t="notYet"></span></div></div>
+    <input type="search" id="q">
+    <div class="filters" id="filters"><button data-f="all" data-t="fAll"></button><button data-f="in" class="ghost" data-t="fIn"></button><button data-f="out" class="ghost" data-t="fOut"></button></div>
+    <ul id="list"></ul>
+  </section>
+</main>
+
+<script src="jsQR.js"></script>
+<script>
+{
+  const API = '';
+  const $ = id => document.getElementById(id);
+  const S = {
+    get: (k, d) => { try { const v = localStorage.getItem('ksw-' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set: (k, v) => { try { localStorage.setItem('ksw-' + k, JSON.stringify(v)); } catch {} }
+  };
+
+  // invitations cancelled by the host: never shown, never checked in
+  const CANCELLED = new Set([]);
+
+  // ---------- language ----------
+  const T = {
+    ar: {
+      brand: 'زفاف خالد وشهد', staffOnly: 'برنامج تسجيل الحضور للموظفات فقط', pin: 'الرمز السري', enter: 'دخول', wrong: 'الرمز غير صحيح',
+      title: 'تسجيل الحضور', scanTab: 'مسح الباركود', logTab: 'الحضور',
+      camHint: 'وجّهي الكاميرا على باركود الضيفة', camAllow: 'اسمحي للبرنامج باستخدام الكاميرا', camStart: 'تشغيل الكاميرا',
+      invites: n => 'عدد الدعوات: ' + n, seat: i => 'دعوة ' + i, arrived: 'حضر',
+      none: 'ما حضر أحد بعد', part: (a, n) => 'حضر ' + a + ' من ' + n, all: 'حضروا جميعاً',
+      tip: 'اختاري الدعوات اللي وصلت، واضغطي مرة ثانية للإلغاء', allIn: 'الكل وصل',
+      done: 'تم', added: 'تم تسجيل الحضور', removed: 'تم إلغاء الحضور', bad: 'هذا الباركود ليس من دعوات زفاف خالد وشهد', cancelled: 'هذه الدعوة ملغاة', cancelledTip: 'لا يتم تسجيل الحضور بهذه الدعوة',
+      totalIn: 'مجموع الحضور', totalInv: 'مجموع المدعوين', invArrived: 'دعوات وصلت', notYet: 'باقي ما وصلوا',
+      search: 'ابحثي بالاسم', fAll: 'الكل', fIn: 'حضروا', fOut: 'ما حضروا',
+      line: (a, n) => 'حضر ' + a + ' من ' + n + (n > 1 ? ' دعوات' : ' دعوة'), empty: 'لا يوجد أسماء',
+      synced: 'متزامن · ', offline: 'غير متصل', waiting: n => 'غير متصل · ' + n + ' بانتظار الإرسال', local: 'على هذا الجهاز فقط', connecting: 'جاري الاتصال…',
+      langBtn: 'English', locale: 'ar-QA-u-nu-latn'
+    },
+    en: {
+      brand: 'Khaled & Shahad Wedding', staffOnly: 'Staff check-in only', pin: 'Passcode', enter: 'Enter', wrong: 'Wrong passcode',
+      title: 'Check-in', scanTab: 'Scan', logTab: 'Attendance',
+      camHint: "Point the camera at the guest's barcode", camAllow: 'Please allow camera access', camStart: 'Start camera',
+      invites: n => 'Invitations: ' + n, seat: i => 'Invite ' + i, arrived: 'Arrived',
+      none: 'No one has arrived yet', part: (a, n) => a + ' of ' + n + ' arrived', all: 'All arrived',
+      tip: 'Tick the invites that arrived. Tap again to untick.', allIn: 'All arrived',
+      done: 'Done', added: 'Checked in', removed: 'Check-in removed', bad: "This barcode isn't a Khaled & Shahad wedding invitation", cancelled: 'This invitation is cancelled', cancelledTip: 'Check-in is not allowed with this invitation',
+      totalIn: 'Total arrived', totalInv: 'Total invited', invArrived: 'Invitations arrived', notYet: 'Not arrived yet',
+      search: 'Search by name', fAll: 'All', fIn: 'Arrived', fOut: 'Not arrived',
+      line: (a, n) => a + ' of ' + n + ' arrived', empty: 'No names',
+      synced: 'Synced · ', offline: 'Offline', waiting: n => 'Offline · ' + n + ' waiting to send', local: 'This device only', connecting: 'Connecting…',
+      langBtn: 'عربي', locale: 'en-GB'
+    }
+  };
+  let lang = S.get('lang', 'ar');
+  const t = k => T[lang][k];
+
+  const fromHex = h => { try { return new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)))); } catch { return ''; } };
+  const time = ms => ms ? new Date(ms).toLocaleTimeString(t('locale'), { hour: 'numeric', minute: '2-digit' }) : '';
+  const synced = /^https?:\/\//.test(API);
+
+  // ---------- data ----------
+  let guests = S.get('guests', {});
+  let queue = S.get('queue', []);
+  const key = '7929';
+  let current = null, paused = false, toast = '';
+  let stream = null, detector = null, last = '', lastAt = 0, camFailed = false;
+  let filter = 'all', busy = false, started = false;
+  const syncState = { s: '', k: 'connecting', n: 0 };
+
+  const seats = id => {
+    const g = guests[id];
+    const count = g ? g.count : (queue.find(q => q.id === id) || {}).count || 1;
+    let s = g && g.seats ? g.seats : '1'.repeat(Math.min(count, g ? g.attended || 0 : 0));
+    s = (s + '0'.repeat(count)).slice(0, count).split('');
+    queue.filter(q => q.id === id).forEach(q => {
+      if (q.op === 'seat') { if (q.i < count) s[q.i] = q.on ? '1' : '0'; }
+      else { let d = q.delta || 0; for (let i = 0; i < count && d > 0; i++) if (s[i] === '0') { s[i] = '1'; d--; } for (let i = count - 1; i >= 0 && d < 0; i--) if (s[i] === '1') { s[i] = '0'; d++; } }
+    });
+    return s.join('');
+  };
+  const local = id => seats(id).split('1').length - 1;
+  const call = async body => {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ key }, body)) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'fail');
+    const next = {};
+    j.guests.forEach(g => next[g.id] = g);
+    guests = next; S.set('guests', guests);
+    return j;
+  };
+  function setSync(s, k, n) {
+    Object.assign(syncState, { s, k, n });
+    const el = $('sync'); el.className = 'sync ' + s;
+    el.querySelector('span').textContent = k === 'synced' ? t('synced') + time(n) : k === 'waiting' ? t('waiting')(n) : t(k);
+  }
+  const flush = async () => {
+    if (!synced) { setSync('off', 'local'); render(); return; }
+    if (busy) return; busy = true;
+    try {
+      while (queue.length) {
+        const q = queue[0];
+        await call(q.op === 'seat' ? { action: 'seat', id: q.id, name: q.name, count: q.count, i: q.i, on: q.on } : { action: 'add', id: q.id, name: q.name, count: q.count, delta: q.delta });
+        queue.shift(); S.set('queue', queue);
+      }
+      await call({ action: 'list' });
+      setSync('on', 'synced', Date.now());
+    } catch (e) {
+      queue.length ? setSync('off', 'waiting', queue.length) : setSync('off', 'offline');
+    } finally {
+      busy = false; render();
+      if (current) showGuest(current);
+    }
+  };
+
+  // ---------- language switch ----------
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+    $('lang').textContent = t('langBtn');
+    $('q').placeholder = t('search'); $('q').setAttribute('aria-label', t('search'));
+    $('camHint').textContent = camFailed ? t('camAllow') : t('camHint');
+    document.title = t('title') + ' — ' + t('brand');
+    setSync(syncState.s, syncState.k, syncState.n);
+    render();
+    if (current) showGuest(current);
+  }
+  $('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; S.set('lang', lang); applyLang(); };
+
+  // ---------- passcode ----------
+  const start = () => {
+    if (started) return; started = true;
+    $('app').hidden = false;
+    flush(); setInterval(flush, 8000); startCam();
+  };
+
+  // ---------- guest card ----------
+  const parse = s => {
+    s = String(s).trim();
+    let m = s.match(/^KSW1:([a-z0-9]{4,12}):(\d+):([0-9a-f]+)$/i);
+    if (m) return { id: m[1].toLowerCase(), count: +m[2], name: fromHex(m[3]) };
+    m = s.match(/g-([0-9a-f]+)-(\d+)(?:-[0-2])?(?:-([a-z0-9]{4,12}))?/i);
+    if (m) return { id: (m[3] || m[1]).toLowerCase(), count: +m[2], name: fromHex(m[1]) };
+    return null;
+  };
+  function showGuest(g0) {
+    current = g0; paused = true;
+    $('cam').hidden = true; $('camHint').hidden = true;
+    if (CANCELLED.has(g0.id)) {
+      $('result').innerHTML = `<div class="card cxl"><div class="nm"></div><div class="state cx">${t('cancelled')}</div><p class="tip">${t('cancelledTip')}</p><div class="acts"><button class="fin" id="finB">${t('done')}</button></div></div>`;
+      $('result').querySelector('.nm').textContent = g0.name;
+      if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+      $('finB').onclick = next;
+      return;
+    }
+    const g = guests[g0.id] || {};
+    const name = g.name || g0.name, count = g.count || g0.count;
+    const done = local(g0.id);
+    const st = done === 0 ? ['', t('none')] : done >= count ? ['all', t('all')] : ['part', t('part')(done, count)];
+    let h = `<div class="card"><div class="nm"></div><div class="inv">${t('invites')(count)}</div>`;
+    h += `<div class="state ${st[0]}">${st[1]}${done && g.first ? ' · ' + time(g.first) : ''}</div>`;
+    h += `<p class="tip">${t('tip')}</p><div class="seats">`;
+    const st2 = seats(g0.id);
+    for (let i = 0; i < count; i++) {
+      const on = st2[i] === '1';
+      h += `<button class="seat${on ? ' done' : ''}" role="checkbox" aria-checked="${on}" data-i="${i}" data-on="${on ? 1 : 0}"><span class="box" aria-hidden="true"></span><span class="lbl">${t('seat')(i + 1)}</span><small>${on ? t('arrived') : ''}</small></button>`;
+    }
+    h += `</div><div class="toast" id="toast"></div><div class="acts"><button class="fin" id="finB">${t('done')}</button>${done < count ? `<button class="allb" id="allB">${t('allIn')}</button>` : ''}</div></div>`;
+    $('result').innerHTML = h;
+    $('result').querySelector('.nm').textContent = name;
+    $('toast').textContent = toast ? t(toast) : '';
+    const allB = $('allB');
+    if (allB) allB.onclick = () => {
+      const s = seats(g0.id);
+      for (let i = 0; i < count; i++) if (s[i] !== '1') queue.push({ op: 'seat', id: g0.id, name, count, i, on: true, at: Date.now() });
+      S.set('queue', queue); toast = 'added';
+      if (navigator.vibrate) navigator.vibrate(70);
+      showGuest(g0); flush();
+    };
+    $('result').querySelectorAll('button.seat').forEach(b => b.onclick = () => {
+      const on = b.dataset.on === '1';
+      queue.push({ op: 'seat', id: g0.id, name, count, i: +b.dataset.i, on: !on, at: Date.now() }); S.set('queue', queue);
+      toast = on ? 'removed' : 'added';
+      if (navigator.vibrate) navigator.vibrate(on ? 30 : 70);
+      showGuest(g0); flush();
+    });
+    $('finB').onclick = next;
+  }
+  const next = () => {
+    current = null; paused = false; toast = ''; last = ''; $('result').innerHTML = '';
+    $('cam').hidden = false; $('camHint').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    startCam();
+  };
+  const badCode = () => {
+    $('result').innerHTML = '<div class="msg"></div>';
+    $('result').firstChild.textContent = t('bad');
+    setTimeout(() => { if (!current) $('result').innerHTML = ''; }, 2500);
+  };
+
+  // ---------- camera ----------
+  const vid = $('vid'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  if ('BarcodeDetector' in window) { try { detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch {} }
+  async function startCam() {
+    if (stream) { loop(); return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      vid.srcObject = stream; await vid.play();
+      camFailed = false; $('camStart').hidden = true; $('camHint').textContent = t('camHint');
+      loop();
+    } catch (e) {
+      camFailed = true; $('camStart').hidden = false; $('camHint').textContent = t('camAllow');
+    }
+  }
+  const found = txt => {
+    const now = Date.now();
+    if (txt === last && now - lastAt < 3000) return;
+    last = txt; lastAt = now;
+    const g = parse(txt);
+    if (g) { toast = ''; showGuest(g); flush(); } else badCode();
+  };
+  async function loop() {
+    if (paused || !stream) return;
+    if (vid.readyState >= 2) {
+      try {
+        if (detector) { const r = await detector.detect(vid); if (r.length) found(r[0].rawValue); }
+        else if (window.jsQR) {
+          const w = 480, h = Math.round(vid.videoHeight / vid.videoWidth * w) || 480;
+          cv.width = w; cv.height = h; cx.drawImage(vid, 0, 0, w, h);
+          const r = jsQR(cx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
+          if (r) found(r.data);
+        }
+      } catch {}
+    }
+    if (!paused) setTimeout(() => requestAnimationFrame(loop), 120);
+  }
+  $('camStart').onclick = startCam;
+
+  // ---------- attendance page ----------
+  function render() {
+    const map = {};
+    Object.values(guests).forEach(g => map[g.id] = Object.assign({}, g));
+    queue.forEach(q => { if (!map[q.id]) map[q.id] = { id: q.id, name: q.name, count: q.count, attended: 0, first: q.at }; });
+    CANCELLED.forEach(id => delete map[id]);
+    const all = Object.values(map).map(g => Object.assign(g, { a: local(g.id) }));
+    const A = all.reduce((s, g) => s + g.a, 0), I = all.reduce((s, g) => s + g.count, 0), G = all.filter(g => g.a > 0).length;
+    $('sA').textContent = A; $('sI').textContent = I; $('sG').textContent = G; $('sR').textContent = all.length - G;
+    const q = $('q').value.trim().toLowerCase();
+    const rows = all.filter(g => (!q || g.name.toLowerCase().includes(q)) && (filter === 'all' || (filter === 'in' ? g.a > 0 : g.a === 0)));
+    rows.sort((a, b) => (b.a > 0) - (a.a > 0) || a.name.localeCompare(b.name, 'ar'));
+    $('list').innerHTML = '';
+    rows.forEach(g => {
+      const li = document.createElement('li');
+      li.className = g.a >= g.count ? 'full' : g.a > 0 ? 'part' : '';
+      const b = document.createElement('b'), c = document.createElement('div'), s = document.createElement('small');
+      b.textContent = g.name; c.className = 'c'; c.textContent = g.a + ' / ' + g.count;
+      s.textContent = t('line')(g.a, g.count) + (g.first && g.a ? ' · ' + time(g.first) : '');
+      li.append(b, c, s); $('list').appendChild(li);
+    });
+    if (!rows.length) { const li = document.createElement('li'); const s = document.createElement('small'); s.textContent = t('empty'); li.appendChild(s); $('list').appendChild(li); }
+  }
+  $('q').oninput = render;
+  $('filters').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filter = b.dataset.f;
+    $('filters').querySelectorAll('button').forEach(x => x.className = x === b ? '' : 'ghost');
+    render();
+  };
+
+  const tab = v => {
+    $('vScan').hidden = v !== 'scan'; $('vLog').hidden = v !== 'log';
+    $('tScan').className = v === 'scan' ? '' : 'ghost'; $('tLog').className = v === 'log' ? '' : 'ghost';
+    if (v === 'log') { paused = true; render(); flush(); } else if (!current) { paused = false; startCam(); }
+  };
+  $('tScan').onclick = () => tab('scan');
+  $('tLog').onclick = () => tab('log');
+
+  window.__scan = found;
+  applyLang();
+  start();
+}
+</script>
+</body>
+</html>
