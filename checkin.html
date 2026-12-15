@@ -97,7 +97,7 @@ li small{color:var(--gold);grid-column:1/-1;font-size:14px}
 <script src="jsQR.js"></script>
 <script>
 {
-  const API = '';
+  const API = 'https://script.google.com/macros/s/AKfycbxae5BmYUq7twIfNc-ivVLABv2xD0vX3ou66yDbMpitQA6G5RvZdHGwbuKantLTvGxE/exec';
   const $ = id => document.getElementById(id);
   const S = {
     get: (k, d) => { try { const v = localStorage.getItem('ksw-' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
