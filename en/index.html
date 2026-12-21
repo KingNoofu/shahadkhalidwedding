@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Khaled & Shahad — Wedding Invitation</title>
-<meta name="description" content="Wedding of Khaled & Shahad · Friday, 1 January 2027 · JW Marriott Marquis City Center Doha">
-<meta property="og:title" content="Khaled & Shahad — Wedding Invitation">
+<title>Khalid & Shahad — Wedding Invitation</title>
+<meta name="description" content="Wedding of Khalid & Shahad · Friday, 1 January 2027 · JW Marriott Marquis City Center Doha">
+<meta property="og:title" content="Khalid & Shahad — Wedding Invitation">
 <meta property="og:description" content="Friday, 1 January 2027 · JW Marriott Marquis City Center Doha">
 <meta property="og:image" content="https://kingnoofu.github.io/shahadkhalidwedding/en/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#1a2b4a;color:#fff;font-family:'Cormorant Garamond',serif;-webkit-tap-highlight-color:transparent}
 body{min-height:100vh;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:-40px;background:url(cover.jpg) center/cover;filter:blur(28px) brightness(.55);z-index:-1}
+body::before{content:"";position:fixed;inset:-40px;background:url(cover.jpg?v=3) center/cover;filter:blur(28px) brightness(.55);z-index:-1}
 body.lock{overflow:hidden;height:100vh}
 img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 
@@ -42,7 +42,7 @@ img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none
 @keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-18cqw,190cqw) rotate(540deg)}}
 
 .jt{position:absolute;font-family:'Cormorant Garamond',serif;text-align:center;white-space:nowrap;transform:translate(-50%,-50%)}
-.tap{left:50%;top:135.5cqw;color:#fff;font-size:4.4cqw;letter-spacing:.3cqw;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.5);pointer-events:none}
+.tap{left:50%;top:135.5cqw;color:#fff;font-size:6cqw;letter-spacing:.3cqw;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.5);pointer-events:none}
 .verse{left:51.3cqw;top:206cqw;color:#202e76;font-size:3.6cqw;font-weight:500;line-height:1.55}
 .cn{top:253.4cqw;color:#202e76;font-size:7cqw;font-weight:700;font-style:italic;letter-spacing:.1cqw}
 .sn{left:19.62cqw;font-style:italic;font-weight:700;font-size:6.2cqw;letter-spacing:.1cqw}.sn.a{top:76.9cqw;color:#e07d98}.sn.m{top:82.4cqw;color:#9a8f86;font-size:4cqw}.sn.b{top:88.3cqw;color:#1f2f5c}
@@ -124,25 +124,22 @@ body.playing .cdbox{display:block}
 </head>
 <body class="lock">
 
-<div id="cover" aria-label="Click to open the envelope">
+<div id="cover" aria-label="Click to open">
   <div id="stage">
-    <img class="bg" src="cover.jpg" alt="Khaled & Shahad">
+    <img class="bg" src="cover.jpg?v=3" alt="Khalid & Shahad">
     <img class="env" src="env.webp" alt="">
     <img class="seal" src="seal.webp" alt="">
-    <div class="jt tap">Click to open the envelope</div>
+    <div class="jt tap">Click to open</div>
   </div>
 </div>
 
 <main id="site" class="pre">
   <div class="pg" id="pgA">
-    <img src="a1.jpg" alt="You are invited">
+    <img src="a1.jpg?v=3" alt="You are invited">
     <img src="a2.jpg" alt="" loading="eager">
-    <img src="a3.jpg" alt="We cordially invite you" loading="eager">
-    <img src="a4.jpg" alt="Friday, 1 January 2027, JW Marriott Marquis" loading="eager">
-    <img src="a5.jpg" alt="Reception 8:00 PM, Men's Entrance 10:00 PM, Bride's Entrance 10:30 PM, Dinner 11:00 PM" loading="eager">
-    <div class="jt verse"><i>And He placed between you<br>affection and mercy</i></div>
-    <div class="jt cn k">Khaled</div>
-    <div class="jt cn s">Shahad</div>
+    <img src="a3.jpg?v=3" alt="وجعل بينكم مودة ورحمة. We cordially invite you: Abeer Hassan Abdullah Al-Rumaihi &amp; Shahla Yousef Issa Kanani, to the wedding celebration of Khalid &amp; Shahad" loading="eager">
+    <img src="a4.jpg?v=3" alt="Friday, 1 January 2027, JW Marriott Marquis" loading="eager">
+    <img src="a5.jpg?v=3" alt="Reception 8:00 PM, Men's Entrance 10:00 PM, Bride's Entrance 10:30 PM, Dinner 11:00 PM" loading="eager">
     <div class="ov cdbox"><img class="spin" src="cd.webp" alt=""><img src="cdocc.webp" alt=""></div>
     <div class="ov play" id="play" role="button" aria-label="Play music"></div>
     <div class="ov count" id="count">
@@ -241,7 +238,7 @@ function render(){
   const g=readGuest();
   $('map').href=MAP_URL;
   if(!g){$('guest').classList.add('empty');return}
-  document.title='Khaled & Shahad Wedding — '+g.name;
+  document.title='Khalid & Shahad Wedding — '+g.name;
   $('who').textContent=shown(g);
   $('cnt').textContent='Invitations: '+g.count;
   const tk=document.createElement('div');tk.className='tk';
