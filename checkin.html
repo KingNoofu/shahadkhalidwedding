@@ -33,6 +33,7 @@ button.ghost{background:transparent;color:var(--cream);border:1px solid var(--go
 .card.cxl{border:3px solid #c0392b}.state.cx{background:#c0392b;color:#fff;text-align:center;font-weight:700;font-size:20px;border-radius:12px;padding:10px;margin-top:10px}
 .card .inv{text-align:center;font-size:17px;color:#46506e;margin-top:2px}
 .state{margin:12px 0 0;border-radius:12px;padding:10px;text-align:center;font-weight:700;background:#f3ece4;color:#46506e}
+.ph{background:#e6f1fb;border:2px solid #185fa5;border-radius:12px;padding:12px;text-align:center;margin-top:12px}.ph b{display:block;font-size:24px;font-weight:700;color:#0c447c;letter-spacing:1px}.ph span{display:block;font-size:13px;color:#185fa5;margin-top:4px}
 .state.part{background:var(--okbg);color:var(--ok)}
 .state.all{background:var(--ok);color:#fff}
 .tip{text-align:center;font-size:14px;color:#6b7391;margin:10px 0 0}
@@ -106,6 +107,14 @@ li small{color:var(--gold);grid-column:1/-1;font-size:14px}
 
   // invitations cancelled by the host: never shown, never checked in
   const CANCELLED = new Set(['wnz39h', 'mevm9a', 's2eqre']);
+
+  // guests allowed to keep their phone (shown to staff only)
+  const OWNER = 'اعط الجوال لصاحب الاسم فقط بدون ضيوفه';
+  const PHONE = {
+    '9vkq5h': OWNER, 'u6tcsf': OWNER, 'm2hzfu': OWNER, 'qzgrz4': OWNER,
+    'tdma6g': '', 'fbqvsx': '', 'wjm2ea': '', 'b24bsk': '',
+    '66rkhw': 'اعط الجوال لصاحبة الاسم وأمها فقط'
+  };
 
   // ---------- language ----------
   const T = {
@@ -245,6 +254,7 @@ li small{color:var(--gold);grid-column:1/-1;font-size:14px}
     const done = local(g0.id);
     const st = done === 0 ? ['', t('none')] : done >= count ? ['all', t('all')] : ['part', t('part')(done, count)];
     let h = `<div class="card"><div class="nm"></div><div class="inv">${t('invites')(count)}</div>`;
+    if (g0.id in PHONE) h += `<div class="ph"><b>📱 PHONE ALLOWED</b>${PHONE[g0.id] ? `<span>${PHONE[g0.id]}</span>` : ''}</div>`;
     h += `<div class="state ${st[0]}">${st[1]}${done && g.first ? ' · ' + time(g.first) : ''}</div>`;
     h += `<p class="tip">${t('tip')}</p><div class="seats">`;
     const st2 = seats(g0.id);
