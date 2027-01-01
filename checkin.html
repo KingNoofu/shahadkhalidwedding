@@ -115,6 +115,12 @@ li small{color:var(--gold);grid-column:1/-1;font-size:14px}
     'tdma6g': '', 'fbqvsx': '', 'wjm2ea': '', 'b24bsk': '', 'frxeqz': '',
     '66rkhw': 'اعط الجوال لصاحبة الاسم وأمها فقط'
   };
+  const PHONE_EN = { [OWNER]: 'Give the phone to the named guest only, not her guests', 'اعط الجوال لصاحبة الاسم وأمها فقط': 'Give the phone to the named guest and her mother only' };
+  const phoneNote = id => PHONE[id] ? (lang === 'en' ? PHONE_EN[PHONE[id]] : PHONE[id]) : '';
+
+  // English names for English-speaking staff (display only)
+  const EN = {"tdma6g": "Ms. Samar Musab Al-Mohammed", "wf3rg2": "Wife of Mr. Ahmed Al-Jabri & daughters", "er7cxt": "Ms. Huda Al-Juhani", "b24bsk": "Ms. Mariam Al-Darwish", "uvadqw": "Ms. Munya Rashid", "mbqz8q": "Ms. Fatima Al-Haddad", "c8svrj": "Ms. Sara Al-Lanqawi", "gk4usn": "Ms. Mirna Halawa", "vc29cb": "Ms. Salsabeel Bahr", "usux45": "Ms. Dana Al-Mir", "a6xq92": "Ms. Shaima Al-Hammadi", "gauufe": "Ms. Mariam Rajab Sayed Ahmed", "kw85ah": "Ms. Asma Faisal Jamadin", "66rkhw": "Ms. Najat Mohammed Al-Kuwari", "2mw8pn": "Ms. Fatima Al-Zahraa Osama", "bgg285": "Ms. Aisha Ali Janahi", "syaw5w": "Wife of Mr. Yasser Bin Dainah & daughters", "pz79k9": "Ms. Sheikha Jassim Al-Kuwari", "rrq9f3": "Wife of Mr. Zaki Al-Essa & daughters", "qj45s5": "Ms. Laila Al-Habib", "9vkq5h": "Ms. Amal Al-Rumaihi", "u6tcsf": "Ms. Nasra Al-Jassim", "m2hzfu": "Ms. Hajer Al-Suwaidi", "hvejk8": "Ms. Mona Al-Hitmi", "aswrgw": "Ms. Hanaa Al-Yafei", "bqftvf": "Ms. Shahla Al-Khalaf", "mt4j2a": "Ms. Mona Diab", "5zr4m7": "Ms. Kawthar Qassim", "hzfzs8": "Ms. Mariam Al-Obaidli", "p73eag": "Ms. Amna Al-Suwaidi", "23eb7q": "Ms. Amna Al-Sheikh", "cg38fz": "Ms. Faiza Al-Sharshani", "ahzvhp": "Ms. Nuhail Al-Hindi", "yg9fed": "Ms. Iman Al-Musleh", "skj4jr": "Ms. Sheikha Sheikha bint Abdulrahman Al Thani", "cgm9z5": "Wife of Mr. Sultan Hashim & daughters", "p3ahcj": "Ms. Reem Ahmed", "xtrkvv": "Ms. Noora Hajji", "ea5ndq": "Ms. Reem Al-Emadi", "tkxseh": "Ms. Kaltham Al-Dosari", "rt7geh": "Ms. Fatima Al-Humaidi", "yruzjt": "Ms. Laila Zainal", "vqs59h": "Ms. Mona Zainal", "cgk6z5": "Ms. Aisha Al-Ibrahim", "h6npa4": "Ms. Aisha Al-Humaidi", "rrs2pb": "Ms. Mariam Ibrahim", "y2p9vs": "Ms. Aisha Al-Kaabi", "qzgrz4": "Ms. Jawaher Al-Abdullah", "qkmndq": "Ms. Sara Al-Haddad", "s2eqre": "Ms. Noora Al-Marri", "x2sqy5": "Ms. Mariam Al-Zarraa", "vecvrp": "Ms. Mariam Al-Abdullah", "g33bke": "Wife of Mr. Mohammed Abdullah Al-Jassim", "3tyzm3": "Ms. Aisha Mohammed Al-Jassim", "yx5wdt": "Ms. Fatima Mohammed Al-Jassim", "dqejwc": "Wife of Mr. Abdullah Mohammed Al-Jassim", "5wxfq5": "Wife of Mr. Ahmed Abdullah Al-Jassim & daughters", "mevm9a": "Ms. Sara Ahmed Al-Jassim", "jvf73q": "Ms. Aisha Ahmed Al-Jassim", "t6nw2z": "Wife of Mr. Yousef Abdullah Al-Jassim & daughters", "3u9cd5": "Wife of the late Jassim Abdullah Al-Jassim & daughters", "cgs2f8": "Wife of the late Yaqoub Lerm Salmeen & daughters", "gsrubc": "Wife of Mr. Abdullah Mohammed Al-Rousi & daughters", "hm65we": "Wife of Mr. Adel Lerm Salmeen & daughters", "trbhuy": "Wife of Mr. Nasser Lerm Salmeen", "stfyda": "Wife of Mr. Khalid Lerm Salmeen & daughters", "u63k2k": "Wife of the late Ahmed Sultan Al-Jaber", "rm39ct": "Wife of Mr. Hamad Al-Khalidi & daughters", "hr76v3": "Ms. Amna Mohammed Al-Mohammadi & daughters", "hrapjd": "Ms. Farida Mohammed Al-Mohammadi & daughters", "t9r5d5": "Ms. Mariam Mohammed Al-Mohammadi", "tpss9b": "Wife of Mr. Abdulrahman Essa Kanaani", "4u4a54": "Wife of Mr. Ahmed Abdulrahman Kanaani", "2dgtzf": "Wife of Mr. Hassan Al-Hammadi", "vycma8": "Wife of Mr. Mohammed Al-Jassim", "jqk86s": "Ms. Aisha Al-Sulaiti", "9tufsh": "Ms. Umm Tayeb", "vvjf67": "Ms. Umm Fahad Al-Mir", "ke6t3t": "Family of the late Mohammed Jassim Al-Mohammadi", "4pqba5": "Wife of Mr. Jassim Ahmed Al-Jaber", "44r4j9": "Wife of Mr. Jabr Mustafa Ismail", "67emrj": "Wife of Mr. Ali Hassan Al-Ali & daughters", "u5t5us": "Wife of Mr. Abdulaziz Al-Ansari", "qkvxgu": "Wife of Mr. Saud Yousef Al-Kanaani & daughters", "tgbg73": "Ms. Reem Ahmed", "fbqvsx": "Ms. Fatima bint Salem Al-Anzi", "wjm2ea": "Ms. Sheikha bint Ahmed Al Thani", "frxeqz": "Wife of Mr. Hassan Al-Marzouqi & daughters", "6zzftd": "Ms. Fatima Fakhroo", "9drv2z": "Ms. Fatima Al-Emadi", "5qm6c2": "Ms. Fatima Al-Yazidi", "zzzaya": "Ms. Afra Al-Mansouri", "u6mqcm": "Ms. Nawal Khalid", "mr75br": "Ms. Mariam Al-Emadi", "kv4pg9": "Wife of Mr. Hussain bin Jamal Al-Jaber", "5azhym": "Wife of Mr. Ali bin Ahmed Al-Obaidli", "dqp85x": "Wife of Mr. Abdulaziz Khalfan", "7376ew": "Ms. Fatima Al-Kaabi", "b5jf8p": "Rie Mihara", "n25yaq": "Wife of the late Abdullah Hassan Al-Rumaihi", "n7fhke": "Ms. Mariam Abdullah Al-Rumaihi", "cb3zde": "Wife of Mr. Hassan Abdullah Al-Rumaihi", "xa879f": "Wife of Mr. Khalid Abdullah Al-Rumaihi", "kcb8bt": "Ms. Aziza Fattah Al-Sheikh Essa", "epxmy9": "Ms. Khadija Al-Haddad", "mnhwwu": "Ms. Fatima Qambar", "pyc5qn": "Ms. Asma Al-Sulaiti", "dszkcy": "Ms. Moza Mubarak Al-Buainain", "fgzufs": "Ms. Lulwa Al-Buainain", "zu98d9": "Ms. Hanadi Al-Buainain", "k286dp": "Ms. Maha Al-Buainain", "zrdxx6": "Ms. Lulwa Mubarak Al-Buainain", "wbb58k": "Wife of Mr. Mubarak Al-Buainain", "jfkajn": "Wife of Mr. Nasser Mubarak Al-Buainain", "y29abg": "Ms. Moza Mohammed Al-Buainain", "nfxg9z": "Ms. Nadia Salama", "hkphze": "Ms. Amira Al-Dosari", "z4daad": "Ms. Mariam Saleh Al-Shaibani", "9s5pd5": "Wife of Mr. Hamad Al-Shaibani", "8heh62": "Ms. Enas Salama", "kcpvac": "Ms. Sara Al-Jabri", "j5gxmj": "Ms. Iman Al-Mansouri", "pynur5": "Wife of Mr. Abdulkarim Al-Abri", "2u9kme": "Wife of Mr. Mohammed Al-Abri", "qpubbq": "Ms. Umm Nasser Al-Qahtani", "7aa93n": "Ms. Hanan Al-Dakheel", "8n36af": "Ms. Tahira Mahdi Mohammed", "deh2y6": "Ms. Haya Al-Dosari", "p4b2me": "Ms. Sheikha Al-Quraishi", "xfpeyj": "Ms. Hessa Al-Majid", "zgf7fr": "Ms. Dana Ali Al-Shaibani", "75szd4": "Ms. Sheikha Al-Dosari", "waqgoo": "Wife of the late Abdulrahman Lerm", "60s4m1": "Wife of Mr. Jamal Al-Jaber", "xd4pde": "Ms. Noora Al-Marri", "3z04ml": "Ms. Sheikha Al-Anzi", "ot0br0": "Ms. Elham Al-Ajji", "1j0mz4": "Ms. Noora Al-Shaabi", "6h3ut6": "Ms. Safaa Sabah", "0xr7yx": "Dr. Ikhlas Abdulazim", "5z4bxf": "Wife of the late Othman Al-Mohammadi & daughters", "ei84w1": "Wife of Mr. Hassan Al-Harami", "n52yfp": "Wife of Mr. Qassim Hajji", "dgpa6k": "Wife of Mr. Abdulaziz Al-Qahtani", "zya585": "Ms. Hanan Ali", "t9x5su": "Wife of Mr. Abdulaziz Abdullah Al-Jassim"};
+  const dn = (id, name) => lang === 'en' && EN[id] ? EN[id] : name;
 
   // ---------- language ----------
   const T = {
@@ -244,7 +250,7 @@ li small{color:var(--gold);grid-column:1/-1;font-size:14px}
     $('cam').hidden = true; $('camHint').hidden = true;
     if (CANCELLED.has(g0.id)) {
       $('result').innerHTML = `<div class="card cxl"><div class="nm"></div><div class="state cx">${t('cancelled')}</div><p class="tip">${t('cancelledTip')}</p><div class="acts"><button class="fin" id="finB">${t('done')}</button></div></div>`;
-      $('result').querySelector('.nm').textContent = g0.name;
+      $('result').querySelector('.nm').textContent = dn(g0.id, g0.name);
       if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
       $('finB').onclick = next;
       return;
@@ -254,7 +260,7 @@ li small{color:var(--gold);grid-column:1/-1;font-size:14px}
     const done = local(g0.id);
     const st = done === 0 ? ['', t('none')] : done >= count ? ['all', t('all')] : ['part', t('part')(done, count)];
     let h = `<div class="card"><div class="nm"></div><div class="inv">${t('invites')(count)}</div>`;
-    if (g0.id in PHONE) h += `<div class="ph"><b>📱 PHONE ALLOWED</b>${PHONE[g0.id] ? `<span>${PHONE[g0.id]}</span>` : ''}</div>`;
+    if (g0.id in PHONE) h += `<div class="ph"><b>📱 PHONE ALLOWED</b>${phoneNote(g0.id) ? `<span>${phoneNote(g0.id)}</span>` : ''}</div>`;
     h += `<div class="state ${st[0]}">${st[1]}${done && g.first ? ' · ' + time(g.first) : ''}</div>`;
     h += `<p class="tip">${t('tip')}</p><div class="seats">`;
     const st2 = seats(g0.id);
@@ -264,7 +270,7 @@ li small{color:var(--gold);grid-column:1/-1;font-size:14px}
     }
     h += `</div><div class="toast" id="toast"></div><div class="acts"><button class="fin" id="finB">${t('done')}</button>${done < count ? `<button class="allb" id="allB">${t('allIn')}</button>` : ''}</div></div>`;
     $('result').innerHTML = h;
-    $('result').querySelector('.nm').textContent = name;
+    $('result').querySelector('.nm').textContent = dn(g0.id, name);
     $('toast').textContent = toast ? t(toast) : '';
     const allB = $('allB');
     if (allB) allB.onclick = () => {
@@ -343,14 +349,14 @@ li small{color:var(--gold);grid-column:1/-1;font-size:14px}
     const A = all.reduce((s, g) => s + g.a, 0), I = all.reduce((s, g) => s + g.count, 0), G = all.filter(g => g.a > 0).length;
     $('sA').textContent = A; $('sI').textContent = I; $('sG').textContent = G; $('sR').textContent = all.length - G;
     const q = $('q').value.trim().toLowerCase();
-    const rows = all.filter(g => (!q || g.name.toLowerCase().includes(q)) && (filter === 'all' || (filter === 'in' ? g.a > 0 : g.a === 0)));
-    rows.sort((a, b) => (b.a > 0) - (a.a > 0) || a.name.localeCompare(b.name, 'ar'));
+    const rows = all.filter(g => (!q || g.name.toLowerCase().includes(q) || (EN[g.id] || '').toLowerCase().includes(q)) && (filter === 'all' || (filter === 'in' ? g.a > 0 : g.a === 0)));
+    rows.sort((a, b) => (b.a > 0) - (a.a > 0) || dn(a.id, a.name).localeCompare(dn(b.id, b.name), lang));
     $('list').innerHTML = '';
     rows.forEach(g => {
       const li = document.createElement('li');
       li.className = g.a >= g.count ? 'full' : g.a > 0 ? 'part' : '';
       const b = document.createElement('b'), c = document.createElement('div'), s = document.createElement('small');
-      b.textContent = g.name; c.className = 'c'; c.textContent = g.a + ' / ' + g.count;
+      b.textContent = dn(g.id, g.name); c.className = 'c'; c.textContent = g.a + ' / ' + g.count;
       s.textContent = t('line')(g.a, g.count) + (g.first && g.a ? ' · ' + time(g.first) : '');
       li.append(b, c, s); $('list').appendChild(li);
     });
